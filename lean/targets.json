@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d17d56a3d0a06fc339ec020ede04912e0cf9a3683b5607d91e34569a406e7900",
-      "source": {
-        "revision": "0ae9b4b2d7ee76c3f28acd33bede5a3c96a5ceae",
-        "path": "README.md",
-        "sha256": "750aca82a07739e73f7d5863d19cec58b645aad1089f93e1befcee0b02bcc112",
-        "authors": [
-          "Tianxing Yu"
-        ],
-        "locator": "Section 5, Question 5.2, page 10, asymptotic cubic-root clause",
-        "prior_credit": "Abdoli Masinan, Ataiy, Mehrabiun and Rahmani introduced the burning model and posed the underlying exact bound. Tianxing Yu posed the cubic-root question and supplied the two-arm tree construction in Section 3.2. The pinned TrureTuring result applies Yu's construction at the cubic-root scale."
-      },
       "reading": {
         "en": {
           "statement": "Let \\(G\\) be a nonempty finite simple connected graph with a positive integer delay \\(w(v)\\) at each vertex. Write \\(n=|V(G)|\\) and \\(w_{\\max}=\\max_{v\\in V(G)}w(v)\\). Let \\(b_w(G)\\) be the earliest round by which a legal source calendar can activate every vertex.\n\nIs it true that for every real \\(C>0\\) there is a nonnegative integer \\(N\\) such that every such weighted graph with \\(n\\ge N\\) and \\(w_{\\max}\\le C n^{1/3}\\) satisfies\n\\[\nb_w(G)\\le \\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\n\\]\n?",
@@ -35,7 +23,43 @@
           "title": "立方根增长下的顶点加权图燃烧精确上界",
           "value": "形式化明确了增长条件的量词，并对任意正整数顶点延迟写出合法点火与传播规则，从而可以用同一延迟的反例否证原命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空图无 Connected 的非空见证。单点第一轮可完成。第一轮激活延迟二的顶点第三轮传播；同轮收到火仍可选择该轮开始时未激活的源点。N 可为零，精确平方根整数上取整保持原值。",
+        "correspondence": {
+          "conclusion": "对每个满足条件的图，存在合法点火日历在平方根上取整的精确截止轮以前或当轮完成。",
+          "correspondence": "Calendar 索引 t 对应轮 t+1。按轮归纳和按 ActiveBy 推导归纳可互证激活状态；Legal 仅检查上一轮结束。非空有限集 sup 给出最大延迟，存在合法完成日历等价于最小完成轮满足精确上界。",
+          "definitions": "第 2 页引言给出正整数顶点传播延迟、轮开始时未激活源点及并发传播、最早完成轮、最大延迟定义。第 3 页 §2 限定有限简单连通图，第 3 至 4 页 Proposition 2.1 解释统一延迟的时序。",
+          "hypotheses": "任意非空有限简单连通图、任意严格正的整数权重、全称的正实数 C、先于图选择的自然数 N、n≥N 和最大延迟不超过 C 乘 n 的立方根。",
+          "reviewer": "site-review-r-8HL9aFKTAAaDpyjfqskaS1Ecp0RK9KCrp90tHkpWI",
+          "scope": "AF68 选择渐近立方根分句。固定最大延迟分别为 2、3、4 的所有阶数分句保持独立，Question 5.1 的极限常数问题也在范围之外。",
+          "source_statement": "arXiv:2612.24508v1 第 10 页第 5 节 Question 5.2 后半句询问更一般的 wmax=O(n^(1/3)) 情况下 Conjecture 1.1 是否成立。HTML 锚点 S5.Thmtheorem2 与保存引文一致。"
+        },
+        "dependencies": "冻结 Target 中 Calendar、ActiveBy、Legal、Completes、maximumDelay 和 Mathlib 的 Connected、Fintype、Finset.sup、Real.rpow、Real.sqrt、Nat.ceil。Solution.lean 静态调用固定版本 YuCubicRootRefutation.result 并将统一延迟嵌入任意权重域。",
+        "domains": "有限顶点类型上的 SimpleGraph 与 Connected 包含非空及连通性。w 是任意顶点到自然数的函数，逐点严格正；C 为实数，N 为自然数。",
+        "evidence": {
+          "audit_sha256": "8bb0322b20cc99d3ebb7801542e8bfc6da06b681b57aaefc4f1e8d458bee7131",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1e24f7eafeba9a5e7ba75c7e7e4259301d45c23b30a839ff817075b94323bc5"
+        },
+        "nonvacuity": "任意非空有限图可每轮选择一个尚未激活顶点，至多 n 轮完成并以空闲延长日历。任意固定 C>0 的增长域容纳足够大阶数的统一延迟一路径图。上游 q≥2 树族给出 C=2 下无界的反例。",
+        "preparer": "site-publication-0ae9b4b2d7ee76c3f28acd33bede5a3c96a5ceae",
+        "reviewer": "site-review-r-8HL9aFKTAAaDpyjfqskaS1Ecp0RK9KCrp90tHkpWI",
+        "source_sha256": "750aca82a07739e73f7d5863d19cec58b645aad1089f93e1befcee0b02bcc112",
+        "target_digest": "d17d56a3d0a06fc339ec020ede04912e0cf9a3683b5607d91e34569a406e7900"
+      },
+      "source": {
+        "authors": [
+          "Tianxing Yu"
+        ],
+        "locator": "Section 5, Question 5.2, page 10, asymptotic cubic-root clause",
+        "path": "README.md",
+        "prior_credit": "Abdoli Masinan, Ataiy, Mehrabiun and Rahmani introduced the burning model and posed the underlying exact bound. Tianxing Yu posed the cubic-root question and supplied the two-arm tree construction in Section 3.2. The pinned TrureTuring result applies Yu's construction at the cubic-root scale.",
+        "revision": "0ae9b4b2d7ee76c3f28acd33bede5a3c96a5ceae",
+        "sha256": "750aca82a07739e73f7d5863d19cec58b645aad1089f93e1befcee0b02bcc112"
+      },
+      "state": "ready",
+      "target_digest": "d17d56a3d0a06fc339ec020ede04912e0cf9a3683b5607d91e34569a406e7900"
     }
   }
 }
