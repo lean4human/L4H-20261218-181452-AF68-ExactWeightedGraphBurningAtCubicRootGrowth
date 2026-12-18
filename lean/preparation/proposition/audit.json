@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单顶点连通图属于定义域。空类型没有 Connected 的非空见证，非连通图和含零延迟的图被排除。",
+      "clause": "graph-domain",
+      "conclusion": "目标中的全称域覆盖论文所问的任意非空有限简单连通顶点加权图。有限图可以取有限自然数编号的顶点类型。",
+      "definitions": "Fintype V 给出有限顶点集，SimpleGraph V 为无向无自环简单图，Connected 含非空见证及任意两顶点可达。",
+      "dependencies": "Mathlib 的 Fintype、SimpleGraph、Connected、Nat 的正性，以及有限图的顶点重编号。",
+      "hypotheses": "G.Connected 保证连通且非空，∀ v, 0 < w v 排除零延迟。没有对树、路径或统一延迟施加额外限制。",
+      "nonvacuity": "任意正整数阶数均有连通路径图，所有顶点延迟取一属于正延迟函数的范围。",
+      "quantifiers": "在固定 C 和 N 后全称量化所有有限顶点类型、简单图及每个顶点的任意自然数延迟函数。",
+      "scope_and_credit": "Yu 第 2 页引言、Conjecture 1.1 与第 3 页 §2 的图约定，权重模型归于 Abdoli Masinan 等人。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若相邻两点的延迟分别为二和三，最大值为三。统一延迟 W 在非空图上的最大值恰为 W。",
+      "clause": "maximum-delay",
+      "conclusion": "最大延迟是全部实际顶点延迟中的最大值，增长条件和上界共享同一个量。",
+      "definitions": "Finset.univ 枚举所有顶点，Nat 上的有限 sup 在非空集等于最大值，Fintype.card V 等于顶点数。",
+      "dependencies": "Mathlib 的 Finset.univ、Finset.sup、Fintype.card 和 Nat 上的有限上确界。",
+      "hypotheses": "Connected 保证顶点集非空，且对每个顶点的延迟均严格为正，因而最大值至少为一。",
+      "nonvacuity": "任意非空有限图的顶点全集可计算最大值。统一延迟是一般权重函数的合法特例。",
+      "quantifiers": "对全称量化的每一个有限图和正延迟函数计算一次有限顶点全集上的最大延迟。",
+      "scope_and_credit": "Yu 第 2 页 Conjecture 1.1 前的最大延迟定义，第 3 页 §2 单独记统一延迟的燃烧数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许空闲轮及完成后的无限空闲尾部，有限日历可据此延长。索引零不能在第零轮激活。",
+      "clause": "source-calendar",
+      "conclusion": "这一日历表示论文允许的每轮至多一个源点，并为连续所有轮定义选择。",
+      "definitions": "Calendar 是 Nat 到 Option V 的函数，some v 选择一个源点，none 表示该轮不选任何源点。",
+      "dependencies": "Lean 的 Nat、Option 和 ActiveBy.source，以及后续 Legal 对源选择的约束。",
+      "hypotheses": "所有顶点初始未激活。source 构造器要求 t+1≤r，正延迟使 transmit 无法凭空在第零轮产生激活。",
+      "nonvacuity": "第一轮选任意顶点，其余轮都为空，确实是可用日历。选中顶点在第一轮激活。",
+      "quantifiers": "对每一个自然数索引 t，日历值只容许一个顶点或空值，索引零对应第一轮。",
+      "scope_and_credit": "Yu 第 1 至 2 页引言及第 3 至 4 页 Proposition 2.1 的空闲轮约定，援引原 Definition 2.1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若第一轮选延迟二的 u，邻点最早第三轮激活。重复的迟到传播推导只给出早已可达的状态，增加截止轮保持状态成立。",
+      "clause": "activation",
+      "conclusion": "由构造器归纳可知每次关系推导都由源点和实际因果路径支持。按实际激活轮归纳则每次收到火都得到对应关系，二者给出相同的截至轮激活状态。",
+      "definitions": "ActiveBy 是截至某轮已激活的归纳关系。若 u 截至 t 已激活，则每个邻点在 t+w(u) 前或当轮激活。",
+      "dependencies": "ActiveBy 的归纳构造器、SimpleGraph.Adj、正自然数延迟和截止轮的不等式。",
+      "hypotheses": "延迟在发送顶点 u 上计取，且严格为正。源点在 t+1 轮激活，传播允许与当轮选择同时发生。",
+      "nonvacuity": "在两点相邻图中，第一轮点燃 u，第三轮可用 transmit 得到 v。不同权重的反向传播使用另一顶点自己的延迟。",
+      "quantifiers": "源点构造对任何索引和截止轮成立，传播构造对任何相邻 u、v 和任意符合延迟的轮次成立。",
+      "scope_and_credit": "Yu 第 2 页所引原 Definition 2.1 明确发送者延迟及并发，第 3 至 4 页 Proposition 2.1 给出统一延迟的路径距离对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "延迟一的相邻 u、v 中，第一轮选 u，第二轮选择 v 合法，即使 v 也在第二轮收到火。第三轮再次选择 v 则违法。",
+      "clause": "legality",
+      "conclusion": "Legal 精确落实启动时刻的约束。待在同一轮收到火的顶点仍允许在这轮被选择。",
+      "definitions": "选择索引 t 的实际轮次是 t+1，轮开始时的已激活状态正是上一轮结束时的 ActiveBy t。",
+      "dependencies": "Calendar 的零索引、ActiveBy 的截至轮语义以及 Legal 的全称条件。",
+      "hypotheses": "源点仅须在选中轮开始时未激活。延迟严格正保证因果传播始于更早轮的激活。",
+      "nonvacuity": "第一轮没有任何 ActiveBy 0 的推导，所以可以合法选择任意顶点。完成后选择 none 即可满足所有未来轮次。",
+      "quantifiers": "对每个索引 t 和被选中的顶点 v 检查此前截至 t 的激活状态，空闲轮不触发该前提。",
+      "scope_and_credit": "Yu 第 2 页对 Definition 2.1 的明确转述，包括 at the start of round t 和 concurrently。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1、最大延迟 W≥1 时，第一轮点火完成且上界至少为一。平方数乘积的根已经是整数，上取整不增加一轮。",
+      "clause": "completion-ceiling",
+      "conclusion": "最早合法完成轮至多为精确平方根上取整，当且仅当存在一个合法日历在该轮全部激活。",
+      "definitions": "Completes 在截止轮全称检查所有顶点。Nat.ceil 对 Real.sqrt 的实数结果向上取整为自然数。",
+      "dependencies": "冻结的 Legal、Completes、maximumDelay、Fintype.card、Real.sqrt 和 Nat.ceil。",
+      "hypotheses": "顶点数与最大延迟均为正，根号参数为正。存在合法完成日历，例如逐轮选取尚未激活的顶点直到完成。",
+      "nonvacuity": "最早完成轮由自然数非空可行集合取最小值；单点图给出正延迟下的实际可行日历。",
+      "quantifiers": "对每个满足增长条件和图假设的实例，允许依赖该实例选择一个合法且按截止轮完成的日历。",
+      "scope_and_credit": "Yu 第 2 页 Conjecture 1.1 复述 Abdoli Masinan 等人的精确上界。第 10 页 Question 5.2 追问其立方根增长适用范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 可取零；C=0 被排除。对于 C=2，任给 N 都有上游 q≥2 的反例族，故能否证渐近量词。",
+      "clause": "asymptotic-quantifiers",
+      "conclusion": "充分大阶数上的精确上界是所选渐近分句的回答是时的命题。有限个小阶数反例不会推翻它。",
+      "definitions": "大 O 增长以 wmax≤C n^(1/3) 表达，指数为实数三分之一，N 只约束充分大的顶点数。",
+      "dependencies": "实数正性、Real.rpow 的实数指数、Fintype.card 和自然数阈值，以及精确上界结论。",
+      "hypotheses": "C>0，n≥N，并满足立方根增长界。所有图与权重在选择 N 后才全称量化。",
+      "nonvacuity": "对任意 C>0，可选足够大的路径图让统一延迟一满足增长界。反例族 n=q²(2q+1) 无界。",
+      "quantifiers": "对每个固定正实数 C 存在可依赖 C 的自然数阈值 N，随后对所有顶点类型、连通图和正延迟函数成立。",
+      "scope_and_credit": "第 10 页 Question 5.2 后半句。前半句 wmax 分别为 2、3、4 且所有 n 的问题作为独立子问记录，固定否证只解决所选渐近分句。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文的非负 N、至多一个源点、当轮收到当轮激活、可在截止轮以前完成均与英文和 Lean 一致。",
+      "clause": "chinese-statement",
+      "conclusion": "中文同样询问截止轮为精确平方根上取整时能否合法完成，保留原问题的渐近含义。",
+      "definitions": "中文题面和假设保留最早完成轮、最大延迟、从第一轮开始、并发和发送者传播延迟的定义。",
+      "dependencies": "冻结 README 的中文题面和假设及 detail.json 的 zh 对应字段，冻结 Lean 的完整目标声明。",
+      "hypotheses": "中文明确非空有限简单连通图，每个顶点正整数延迟，与英文描述及 Lean 假设一致。",
+      "nonvacuity": "中文描述允许单点图及不同顶点延迟的连通图，也涵盖统一延迟反例族。",
+      "quantifiers": "中文的每个正实数 C、存在非负整数 N、每个满足阈值和增长界的图逐项对应冻结声明的量词次序。",
+      "scope_and_credit": "中文来源说明指向 Tianxing Yu 第 5 节第 5.2 问第 10 页渐近立方根子问，英文登记及保存引文定位一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一轮激活、延迟二的发送者在第三轮传播。中文的同时进行允许同一轮选中即将收到火的顶点。",
+      "clause": "chinese-timing",
+      "conclusion": "中文保存了时序和保持已激活的规则，Lean 的截止轮归纳关系表达同样的激活状态。",
+      "definitions": "源点索引零表示第一轮，ActiveBy 的自然数轮表示该轮结束状态，传播延迟取发送者权重。",
+      "dependencies": "冻结 ActiveBy、Legal、Calendar 及中文假设的保存字节。",
+      "hypotheses": "所有传播使用正整数延迟，源点选择和接收允许发生于同一轮，邻接条件限制传播边。",
+      "nonvacuity": "两点图的源点和传播构造可以具体对应第一轮与第三轮，验证中文轮号和延迟解释。",
+      "quantifiers": "中文的每个首次激活顶点及其全部邻居对应任意发送者、接收者和截止轮的传播构造。",
+      "scope_and_credit": "中文假设翻译 Yu 引言的 Definition 2.1 时序约定，并与冻结英文假设逐句对应。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1e24f7eafeba9a5e7ba75c7e7e4259301d45c23b30a839ff817075b94323bc5",
+  "repository": "lean4human/L4H-20261218-181452-AF68-ExactWeightedGraphBurningAtCubicRootGrowth",
+  "reviewer_operation": "site-review-r-8HL9aFKTAAaDpyjfqskaS1Ecp0RK9KCrp90tHkpWI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "PDF 第 10 页、原 TXT 和 HTML 锚点 S5.Thmtheorem2 一致记载 Question 5.2 的两个分句；第 2 页 Conjecture 1.1 与定义、第 3 页 §2 和 Proposition 2.1 补齐所选渐近分句的全部假设。v1 日期 2026-12-15、作者 Tianxing Yu 与 open-as-of 对应，第二引文 original-conjecture 归给原模型和原界，第三引文 prior-solution 固定到 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 的 result 行。其反例族仅解决渐近子问，固定 W=2、3、4 的所有阶数问题没有从该族得出结论。detail 的英文、中文题名、题面、假设和来源均出现在冻结 README，保存 Lean 字节等于 Target；中英保留相同的常数、量词和精确界。公式使用成对的 KaTeX 行内及独立显示定界符、标准命令和括号。静态检查了 Solution 的统一延迟桥接和否证范围，未运行 Lean 内核。",
+  "source_digest": "750aca82a07739e73f7d5863d19cec58b645aad1089f93e1befcee0b02bcc112",
+  "target_id": "proposition"
+}
