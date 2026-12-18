@@ -18,6 +18,38 @@ Tianxing Yu, Disproving the Vertex-Weighted Graph Burning Conjecture and Tighter
 
 Rounds are numbered \(1,2,\ldots\), and all vertices start inactive. In round \(t\), the calendar can choose no source or choose one vertex that is inactive at the start of the round. Source selection and transmission occur concurrently. A selected source activates in that round, and a vertex receiving fire activates in the round it receives it. A vertex \(v\) first activated in round \(t\) transmits to all its neighbors in round \(t+w(v)\). Activated vertices stay active. A calendar completes by round \(k\) if every vertex is active at the end of that round.
 
+## Source attribution
+
+Authors: Tianxing Yu
+
+Location: Section 5, Question 5.2, page 10, asymptotic cubic-root clause
+
+Abdoli Masinan, Ataiy, Mehrabiun and Rahmani introduced the burning model and posed the underlying exact bound. Tianxing Yu posed the cubic-root question and supplied the two-arm tree construction in Section 3.2. The pinned TrureTuring result applies Yu's construction at the cubic-root scale.
+
+Previous manuscript commit: `ff1009a541a25f08727753bbe92e37c8451b241b`
+
+## 中文题名
+
+立方根增长下的顶点加权图燃烧精确上界
+
+## 中文题面
+
+设 \(G\) 是非空有限简单连通图，每个顶点 \(v\) 都有正整数传播延迟 \(w(v)\)。记 \(n=|V(G)|\) 和 \(w_{\max}=\max_{v\in V(G)}w(v)\)。记 \(b_w(G)\) 为合法点火日历能使所有顶点都已激活的最早轮次。
+
+是否对每个实数 \(C>0\)，都存在非负整数 \(N\)，使得每个满足 \(n\ge N\) 和 \(w_{\max}\le C n^{1/3}\) 的此类加权图都满足
+\[
+b_w(G)\le \left\lceil\sqrt{n w_{\max}}\right\rceil
+\]
+？
+
+## 中文假设
+
+从第 \(1\) 轮开始编号，初始时所有顶点均未激活。在第 \(t\) 轮，日历可以不选点火源，也可以选一个在该轮开始时尚未激活的顶点。源点选择与传播同时进行。源点在选中当轮激活，收到火的顶点在收到当轮激活。若顶点 \(v\) 在第 \(t\) 轮首次激活，它在第 \(t+w(v)\) 轮向所有邻居传播。顶点激活后一直保持激活。如果第 \(k\) 轮结束时所有顶点都已激活，日历就在第 \(k\) 轮或此前完成。
+
+## 中文来源说明
+
+Tianxing Yu，《顶点加权图燃烧猜想的否证及更紧的一般上界》，arXiv 2612.24508v1，第 5 节第 5.2 问，第 10 页。此处对应渐近立方根子问。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
